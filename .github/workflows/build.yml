@@ -61,6 +61,13 @@ jobs:
           path: app/build/outputs/apk/release/*-unsigned.apk
           if-no-files-found: error
 
+      - name: Upload F-Droid debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: USBPrint-fdroid-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
       - name: Capture screenshots from the demo emulator
         if: inputs.listing_screenshots
         run: bash .github/scripts/listing-screenshots.sh app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/listing"
